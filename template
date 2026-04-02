@@ -1,0 +1,37 @@
+# Template file for 'vorta'
+pkgname=vorta
+version=0.11.3
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-wheel python3-pip"
+depends="
+ borg
+ python3-pyqt6
+ python3-pyqt6-dbus
+ python3-pyqt6-gui
+ python3-pyqt6-network
+ python3-pyqt6-widgets
+ python3-peewee
+ python3-psutil
+ python3-packaging
+ python3-platformdirs
+ python3-SecretStorage
+ python3-dbus
+"
+short_desc="Desktop GUI backup client for BorgBackup"
+maintainer="Doogie Howitzer <711wasahoax@pm.me>"
+license="GPL-3.0-only"
+homepage="https://vorta.borgbase.com"
+changelog="https://github.com/borgbase/vorta/releases"
+distfiles="https://pypi.io/packages/source/v/vorta/vorta-${version}.tar.gz"
+checksum=7936521389d82d412c7a1b22ad8b4fe6eaf65bea7af223d46a8cc01b3231710a
+
+post_install() {
+	vinstall src/vorta/assets/metadata/com.borgbase.Vorta.desktop 644 \
+		usr/share/applications
+	vinstall src/vorta/assets/icons/icon.svg 644 \
+		usr/share/icons/hicolor/scalable/apps \
+		com.borgbase.Vorta.svg
+	vinstall src/vorta/assets/metadata/com.borgbase.Vorta.metainfo.xml 644 \
+		usr/share/metainfo
+}
